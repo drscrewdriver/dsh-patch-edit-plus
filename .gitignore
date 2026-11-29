@@ -2,3 +2,5 @@ node_modules/
 .compat-*/
 *.log
 *.tsbuildinfo*.tgz
+# V8 compile cache + scratch (machine-specific, regenerated)
+.tmp/
