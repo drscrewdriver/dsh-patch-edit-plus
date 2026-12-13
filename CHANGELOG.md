@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.16 (2026-12-14)
+
+**重打 0.4.16：0.4.15 的 tag CI 缺 @deepseek-ai/cosmokit 依赖声明。**
+
+- package.json：devDependencies 补 @deepseek-ai/cosmokit ^1.8.5。src/config.ts 从该包导入类型 Volatile，但仓里从未声明过它，CI 的 npm/pnpm 解析因此报 TS2307。
+- 本地一直能跑是因为它作为 @deepseek-ai/cordis 的传递依赖被 hoist 上来了；CI 用 --frozen-lockfile 的干净树没有这份运气。
+- 版本与同组织其它消费者一致（dsh-browser-cdp / dsh-thinking-levels 都是 ^1.8.5）。
+- 验证：pnpm install --frozen-lockfile --lockfile-only 退 0；npm test 退 0。
+
 ## 0.4.15 (2026-12-14)
 
 **重打 0.4.15：0.4.14 的 tag CI 因 lockfile 未随 peer 声明重生而红。**
