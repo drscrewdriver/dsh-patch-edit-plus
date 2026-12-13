@@ -9,10 +9,10 @@ importers:
   .:
     dependencies:
       '@deepseek-ai/dsh-client-ui-settings':
-        specifier: '>=0.1.0-rc.2 <0.3.0-0'
+        specifier: '>=0.1.0-rc.2 <0.4.0-0'
         version: 0.1.0-rc.8(955efec73f48d772b686bf25599c93f1)
       '@deepseek-ai/dsh-client-ui-slots':
-        specifier: '>=0.1.0-rc.2 <0.3.0-0'
+        specifier: '>=0.1.0-rc.2 <0.4.0-0'
         version: 0.1.0-rc.8(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.1.0-rc.8(@deepseek-ai/cordis@4.0.4))
       '@deepseek-ai/schemastery':
         specifier: ^3.18.5

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.15 (2026-12-14)
+
+**重打 0.4.15：0.4.14 的 tag CI 因 lockfile 未随 peer 声明重生而红。**
+
+- pnpm-lock.yaml 随放宽后的 7 条 dsh-* peer（上界 <0.4.0-0）重生成：CI 的 pnpm install --frozen-lockfile 不再报 ERR_PNPM_OUTDATED_LOCKFILE。
+- 代码与声明面与 0.4.14 一致。
+- 验证：pnpm install --frozen-lockfile --lockfile-only 退 0；version-guard --check 退 0。
+
 ## 0.4.14 (2026-12-13)
 
 **0.3.0-rc.1 兼容声明：宿主上界与 React peer 一并放宽。**
