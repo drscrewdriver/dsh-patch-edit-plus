@@ -66,7 +66,7 @@ export declare const Config: z<Schemastery.ObjectS<NoInfer<{
     renameSuffix: z<string, string, "defined">;
     allowUnifiedDiff: z<boolean, boolean, "defined">;
     allowCodexPatch: z<boolean, boolean, "defined">;
-    deleteBackend: z<"shell" | "none", "shell" | "none", "defined">;
+    deleteBackend: z<"none" | "shell", "none" | "shell", "defined">;
     shellDialect: z<"auto" | "posix" | "pwsh", "auto" | "posix" | "pwsh", "defined">;
     deleteCommand: z<string, string, "plain">;
     moveCommand: z<string, string, "plain">;
@@ -82,7 +82,7 @@ export declare const Config: z<Schemastery.ObjectS<NoInfer<{
     renameSuffix: z<string, string, "defined">;
     allowUnifiedDiff: z<boolean, boolean, "defined">;
     allowCodexPatch: z<boolean, boolean, "defined">;
-    deleteBackend: z<"shell" | "none", "shell" | "none", "defined">;
+    deleteBackend: z<"none" | "shell", "none" | "shell", "defined">;
     shellDialect: z<"auto" | "posix" | "pwsh", "auto" | "posix" | "pwsh", "defined">;
     deleteCommand: z<string, string, "plain">;
     moveCommand: z<string, string, "plain">;
