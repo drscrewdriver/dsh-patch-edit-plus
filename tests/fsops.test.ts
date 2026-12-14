@@ -78,14 +78,18 @@ describe('writeFile intent dance', () => {
       waterfall: async (_event: string, _t: unknown, _x: unknown, next: () => unknown) => next(),
       emit: () => {},
     } as never
-    await expect(writeFile(ctx, exec, target, 'x', undefined)).rejects.toThrowError(/failed to write "a.txt": disk full/)
+    const failing = writeFile(ctx, exec, target, 'x', undefined)
+    await expect(failing).rejects.toThrowError(/failed to write "a.txt": disk full/)
+    await expect(failing).rejects.toHaveProperty('code', 'IO')
   })
 })
 
 describe('read/stat seams', () => {
   it('returns the file text from the provider', async () => {
-    const ctx = { fs: { readText: async () => 'body' } } as never
+    const readText = vi.fn(async (_t: unknown, _s: unknown) => 'body')
+    const ctx = { fs: { readText } } as never
     expect(await readFile(ctx, exec, target)).toBe('body')
+    expect(readText.mock.calls[0][1]).toBe((exec as { signal: unknown }).signal)
   })
 
   it('wraps a read failure as an IO PatchError', async () => {

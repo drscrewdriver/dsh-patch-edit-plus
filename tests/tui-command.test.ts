@@ -17,6 +17,7 @@ const deps = (section: Record<string, unknown> | undefined, line = (key: string,
 describe('clip', () => {
   it('flattens newlines and trims trailing whitespace', () => {
     expect(clip('a\r\nb\nc   ')).toBe('a b c')
+    expect(clip('   ')).toBe('')
   })
 
   it('truncates past the width with a single ellipsis', () => {
@@ -35,6 +36,7 @@ describe('clip', () => {
 describe('renderLines', () => {
   it('joins the lines when they fit the limit', () => {
     expect(renderLines(['a', 'b'], 5)).toBe('a\nb')
+    expect(renderLines([], 5)).toBe('')
   })
 
   it('keeps limit-1 lines and reports the remainder', () => {
@@ -54,11 +56,13 @@ describe('describeSection', () => {
       { ns: 'dsh-patch-edit-plus', value: { toolName: 'apply_patch', conflictPolicy: 'fail' } },
     ])
     expect(describeSection(ctx as never, 'dsh-patch-edit-plus')).toEqual({ toolName: 'apply_patch', conflictPolicy: 'fail' })
+    expect(describeSection(ctx as never, 'other')).toEqual({ toolName: 'x' })
   })
 
   it('accepts the { namespaces } envelope', () => {
     const ctx = settings({ namespaces: [{ ns: 'dsh-patch-edit-plus', value: { toolName: 'apply_patch' } }] })
     expect(describeSection(ctx as never, 'dsh-patch-edit-plus')).toEqual({ toolName: 'apply_patch' })
+    expect(describeSection(ctx as never, 'other-ns')).toEqual({ toolName: 'apply_patch' })
   })
 
   it('falls back to the row that carries the needle', () => {
@@ -67,6 +71,7 @@ describe('describeSection', () => {
       { ns: 'unknown-2', value: { toolName: 'apply_patch' } },
     ])
     expect(describeSection(ctx as never, 'dsh-patch-edit-plus')).toEqual({ toolName: 'apply_patch' })
+    expect(describeSection(ctx as never, 'dsh-patch-edit-plus', 'absent-needle')).toBeUndefined()
   })
 
   it('returns undefined without a settings service or a describable list', () => {

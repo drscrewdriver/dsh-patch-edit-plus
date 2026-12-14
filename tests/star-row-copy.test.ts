@@ -124,6 +124,8 @@ describe('mountStarRow', () => {
   it('reads the ambient document language when mounting without an explicit document', () => {
     ;(globalThis as { document?: unknown }).document = new FakeDocument('ja-JP')
     const node = mountStarRow() as unknown as FakeElement
-    expect(node.children.at(-1)?.textContent).toBe('便利でしたら⭐で、このツールがもっと届きます')
+    const ask = node.children.at(-1)
+    expect(ask?.className).toBe('dsh-star-ask')
+    expect(ask?.textContent).toBe('便利でしたら⭐で、このツールがもっと届きます')
   })
 })

@@ -23,6 +23,7 @@ describe('maybeVolatile', () => {
   it('falls back to the original field when volatile() throws', () => {
     const schema = { volatile: () => { throw new TypeError('not on this line') } }
     expect(maybeVolatile(schema)).toBe(schema)
+    expect(() => maybeVolatile(schema)).not.toThrow()
   })
 })
 

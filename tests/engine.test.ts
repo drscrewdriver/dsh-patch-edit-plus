@@ -59,10 +59,12 @@ describe('applyHunksToContent', () => {
 
   it('appends a tail insertion with a terminating newline', () => {
     expect(applyHunksToContent('a.txt', 'x\n', [hunk([line('context', 'x'), line('add', 'y')])])).toBe('x\ny\n')
+    expect(applyHunksToContent('a.txt', 'x\n', [hunk([line('add', 'y'), line('context', 'x')])])).toBe('y\nx\n')
   })
 
   it('honours the new-side no-newline marker on a tail insertion', () => {
     expect(applyHunksToContent('a.txt', 'x\n', [hunk([line('context', 'x'), line('add', 'y')], { newNoNewline: true })])).toBe('x\ny')
+    expect(applyHunksToContent('a.txt', 'x', [hunk([line('context', 'x'), line('add', 'y')], { newNoNewline: true })])).toBe('x\ny')
   })
 
   it('preserves a missing tail newline when the hunk does not reach the end', () => {
@@ -74,6 +76,7 @@ describe('applyHunksToContent', () => {
   it('keeps a missing tail newline when the last hunk ends on a context line', () => {
     const after = applyHunksToContent('a.txt', 'a\nb', [hunk([line('delete', 'a'), line('add', 'A'), line('context', 'b')])])
     expect(after).toBe('A\nb')
+    expect(after.endsWith('\n')).toBe(false)
   })
 
   it('applies several hunks in order, once each', () => {
@@ -82,11 +85,13 @@ describe('applyHunksToContent', () => {
       hunk([line('delete', 'd'), line('add', 'D')], { oldStart: 4 }),
     ])
     expect(after).toBe('a\nB\nc\nD\n')
+    expect(after.split('\n').filter((l) => l === 'B')).toHaveLength(1)
   })
 
   it('pins a hunk to end of file when the marker is present', () => {
     const after = applyHunksToContent('a.txt', 'same\nsame\n', [hunk([line('delete', 'same'), line('add', 'last')], { endOfFile: true })])
     expect(after).toBe('same\nlast\n')
+    expect(after.startsWith('same\n')).toBe(true)
   })
 
   it('throws a VALIDATION error with the four-part diagnostic on mismatch', () => {
@@ -124,6 +129,7 @@ describe('verifyPatch', () => {
       op: { kind: 'add', path: 'a.txt', lines: ['x'], trailingNewline: false },
     }]), cfg)
     expect(changes[0].after).toBe('x')
+    expect((changes[0].after ?? '').endsWith('\n')).toBe(false)
   })
 
   it('refuses an add over an existing file with CONFLICT', async () => {
@@ -137,10 +143,12 @@ describe('verifyPatch', () => {
 
   it('refuses a delete of a missing file with CONFLICT', async () => {
     const rig = harness()
-    await expect(verifyPatch(rig.ctx, exec, plan([{
+    const failing = verifyPatch(rig.ctx, exec, plan([{
       key: '/work/gone.txt',
       op: { kind: 'delete', path: 'gone.txt' },
-    }]), cfg)).rejects.toThrowError(/does not exist/)
+    }]), cfg)
+    await expect(failing).rejects.toThrowError(/Cannot delete "gone.txt"/)
+    await expect(failing).rejects.toHaveProperty('code', 'CONFLICT')
   })
 
   it('recomputes an update against the file content already on disk', async () => {
@@ -188,11 +196,14 @@ describe('isPureMove', () => {
   }) as never
 
   it('is true for an update with no hunks and a move destination', () => {
-    expect(isPureMove(change({ kind: 'update', path: 'a.txt', moveTo: 'b.txt', hunks: [] }))).toBe(true)
+    const pure = change({ kind: 'update', path: 'a.txt', moveTo: 'b.txt', hunks: [] })
+    expect(isPureMove(pure)).toBe(true)
+    expect((pure.entry.op as { hunks: unknown[] }).hunks).toHaveLength(0)
   })
 
   it('is false once the update carries hunks', () => {
     expect(isPureMove(change({ kind: 'update', path: 'a.txt', moveTo: 'b.txt', hunks: [hunk([line('add', 'x')])] }))).toBe(false)
+    expect(isPureMove(change({ kind: 'update', path: 'a.txt', hunks: [hunk([line('add', 'x')])] }, false))).toBe(false)
   })
 
   it('is false for a non-update op or a missing move destination', () => {
