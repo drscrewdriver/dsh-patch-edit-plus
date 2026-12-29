@@ -1,6 +1,6 @@
 {
   "name": "dsh-patch-edit-plus",
-  "version": "0.4.36",
+  "version": "0.4.37",
   "description": "Patch-style file editing for DeepSeek Harness: one apply_patch tool accepting git/unified diff (default) and Codex apply_patch syntax (opt-in), with all-or-nothing application, read-before-write intent dance, sandbox-aware delete/move,  (declarative volatile settings).",
   "type": "module",
   "repository": {
@@ -87,7 +87,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.1.0-rc.2 <0.4.0-0"
+    "dsh": ">=0.1.0-rc.2 <0.5.0-0"
   },
   "license": "MIT",
   "keywords": [
@@ -102,13 +102,13 @@
   ],
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-client-ui-settings": ">=0.1.0-rc.2 <0.4.0-0",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.0-rc.2 <0.4.0-0",
-    "@deepseek-ai/dsh-fs": ">=0.1.0-rc.2 <0.4.0-0",
-    "@deepseek-ai/dsh-sandbox": ">=0.1.0-rc.2 <0.4.0-0",
-    "@deepseek-ai/dsh-settings": ">=0.1.0-rc.2 <0.4.0-0",
-    "@deepseek-ai/dsh-shell": ">=0.1.0-rc.2 <0.4.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.1.0-rc.2 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.0-rc.2 <0.5.0-0",
+    "@deepseek-ai/dsh-fs": ">=0.1.0-rc.2 <0.5.0-0",
+    "@deepseek-ai/dsh-sandbox": ">=0.1.0-rc.2 <0.5.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.1.0-rc.2 <0.5.0-0",
+    "@deepseek-ai/dsh-shell": ">=0.1.0-rc.2 <0.5.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.2 <0.5.0-0",
     "react": "^18.2.0 || ^19.0.0"
   },
   "peerDependenciesMeta": {
